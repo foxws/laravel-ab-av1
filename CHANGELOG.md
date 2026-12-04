@@ -2,6 +2,16 @@
 
 All notable changes to `laravel-ab-av1` will be documented in this file.
 
+## 4.2.0 - 2026-12-04
+
+This release allows laravel-media 0.8. [0.8.0](https://github.com/foxws/laravel-media/releases/tag/0.8.0) keeps keyframe indexing within PHP's memory limit for long videos, and adds `MEDIA_THREADS` to set the threads of ffmpeg encodes. No changes were needed here.
+
+### What's Changed
+
+* Allow foxws/laravel-media 0.8 by @francoism90 in https://github.com/foxws/laravel-ab-av1/pull/24
+
+**Full Changelog**: https://github.com/foxws/laravel-ab-av1/compare/4.1.0...4.2.0
+
 ## 4.1.0 - 2026-11-26
 
 This release allows laravel-media 0.7. [0.7.0](https://github.com/foxws/laravel-media/releases/tag/0.7.0) replaces `php artisan media:info` with `php artisan media:doctor`, which checks ab-av1 next to ffmpeg and ffprobe. A missing ab-av1 is only a warning there, since it's only needed when you encode with it. The docs now point to `media:doctor`.
