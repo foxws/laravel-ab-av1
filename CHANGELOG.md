@@ -2,6 +2,16 @@
 
 All notable changes to `laravel-ab-av1` will be documented in this file.
 
+## 4.3.0 - 2026-12-06
+
+This release allows laravel-media 0.9. [0.9.0](https://github.com/foxws/laravel-media/releases/tag/0.9.0) adds animated WebP and GIF previews, `Scale::fitOnBlur()` for pictures on a blurred background, and an expiry per link for signed streams. No changes were needed here.
+
+### What's Changed
+
+* Allow foxws/laravel-media 0.9 by @francoism90 in https://github.com/foxws/laravel-ab-av1/pull/25
+
+**Full Changelog**: https://github.com/foxws/laravel-ab-av1/compare/4.2.0...4.3.0
+
 ## 4.2.0 - 2026-12-04
 
 This release allows laravel-media 0.8. [0.8.0](https://github.com/foxws/laravel-media/releases/tag/0.8.0) keeps keyframe indexing within PHP's memory limit for long videos, and adds `MEDIA_THREADS` to set the threads of ffmpeg encodes. No changes were needed here.
