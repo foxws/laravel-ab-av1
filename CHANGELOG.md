@@ -2,6 +2,16 @@
 
 All notable changes to `laravel-ab-av1` will be documented in this file.
 
+## 4.4.0 - 2026-12-12
+
+This release requires laravel-media 1.0. [1.0.0](https://github.com/foxws/laravel-media/releases/tag/1.0.0) is its first stable release, with the same code as [0.10.0](https://github.com/foxws/laravel-media/releases/tag/0.10.0): it adds `Format::pixelFormat()`, fixes a 10-bit pixel format breaking NVENC encodes and checks JPEG and WebP qualities before ffmpeg runs. Apps on laravel-media 0.x stay on 4.3. No code changes were needed here.
+
+### What's Changed
+
+* Require foxws/laravel-media 1.0 by @francoism90 in https://github.com/foxws/laravel-ab-av1/pull/26
+
+**Full Changelog**: https://github.com/foxws/laravel-ab-av1/compare/4.3.0...4.4.0
+
 ## 4.3.0 - 2026-12-06
 
 This release allows laravel-media 0.9. [0.9.0](https://github.com/foxws/laravel-media/releases/tag/0.9.0) adds animated WebP and GIF previews, `Scale::fitOnBlur()` for pictures on a blurred background, and an expiry per link for signed streams. No changes were needed here.
