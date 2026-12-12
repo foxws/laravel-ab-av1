@@ -47,7 +47,7 @@ Media::fromDisk('media')
 
 - PHP 8.5 or higher
 - Laravel 13
-- [foxws/laravel-media](https://github.com/foxws/laravel-media) 0.3 or higher
+- [foxws/laravel-media](https://github.com/foxws/laravel-media) 1.0 or higher
 - [ab-av1](https://github.com/alexheretic/ab-av1), with FFmpeg built with svt-av1 and libvmaf
 
 > [!TIP]
