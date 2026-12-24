@@ -476,6 +476,8 @@ class AbAv1Builder
      */
     protected function run(AbAv1Command $command, ?string $output = null): string
     {
+        $this->probeInputs($command);
+
         $samples = $command->encodesSamples() ? $this->directories->create() : null;
         $reportsProgress = $output !== null && $this->reportsProgress();
         $duration = $reportsProgress ? $this->opener->probe()->duration() : null;
@@ -498,6 +500,20 @@ class AbAv1Builder
         }
 
         return trim($result->errorOutput."\n".$result->output);
+    }
+
+    /**
+     * ab-av1 opens its input with every format and protocol ffmpeg supports. Probing it first applies
+     * laravel-media's media.inputs.format_whitelist, so a playlist disguised as a video, which could
+     * read other files, fails before ab-av1 runs.
+     */
+    protected function probeInputs(AbAv1Command $command): void
+    {
+        $media = $command->compares() ? array_slice($this->opener->media(), 0, 2) : [$this->opener->mediaFor()];
+
+        foreach ($media as $input) {
+            $this->opener->probe($input->path());
+        }
     }
 
     /**

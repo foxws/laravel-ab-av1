@@ -106,6 +106,10 @@ $builder->addFilter(Scale::to(height: 720), Custom::video('fps=30'));
 
 `withVideoFilter('scale=1280:-2')` takes a raw filter chain. ab-av1 only filters video, so audio filters throw an `InvalidArgumentException`.
 
+## Untrusted input
+
+Every input is probed with laravel-media before ab-av1 opens it, so formats outside `media.inputs.format_whitelist` fail with a `ProcessFailedException`. This keeps a playlist that is disguised as a video from reading other files. ab-av1 itself has no such limit, so keep the whitelist on when you encode uploads.
+
 ## Check the result
 
 Encodes can fail without FFmpeg noticing, for example on a damaged input. With ab-av1 v0.11.7 or later, you can catch that:
