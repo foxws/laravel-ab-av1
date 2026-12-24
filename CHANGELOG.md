@@ -2,6 +2,21 @@
 
 All notable changes to `laravel-ab-av1` will be documented in this file.
 
+## 4.5.0 - 2026-12-24
+
+- Every run now probes its input with laravel-media before ab-av1 opens it, so files in a format laravel-media doesn't allow are refused first.
+
+**Upgrading:** tests that fake every process with a wildcard now need to return JSON for ffprobe, such as `{"streams":[],"format":{}}`.
+
+### What's Changed
+
+* Probe the input before ab-av1 opens it by @francoism90 in https://github.com/foxws/laravel-ab-av1/pull/30
+* build(deps): Bump shivammathur/setup-php from 2.40.0 to 2.41.0 by @dependabot\[bot\] in https://github.com/foxws/laravel-ab-av1/pull/29
+* build(deps): Bump stefanzweifel/changelog-updater-action from 1.13.3 to 1.13.4 by @dependabot\[bot\] in https://github.com/foxws/laravel-ab-av1/pull/28
+* build(deps): Bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 by @dependabot\[bot\] in https://github.com/foxws/laravel-ab-av1/pull/27
+
+**Full Changelog**: https://github.com/foxws/laravel-ab-av1/compare/4.4.0...4.5.0
+
 ## 4.4.0 - 2026-12-12
 
 This release requires laravel-media 1.0. [1.0.0](https://github.com/foxws/laravel-media/releases/tag/1.0.0) is its first stable release, with the same code as [0.10.0](https://github.com/foxws/laravel-media/releases/tag/0.10.0): it adds `Format::pixelFormat()`, fixes a 10-bit pixel format breaking NVENC encodes and checks JPEG and WebP qualities before ffmpeg runs. Apps on laravel-media 0.x stay on 4.3. No code changes were needed here.
@@ -77,7 +92,7 @@ It also allows laravel-media 0.6, which includes [0.6.1](https://github.com/foxw
 
 ### What's Changed
 
-* build(deps): Bump shivammathur/setup-php from 2.37.2 to 2.40.0 by @dependabot[bot] in https://github.com/foxws/laravel-ab-av1/pull/15
+* build(deps): Bump shivammathur/setup-php from 2.37.2 to 2.40.0 by @dependabot\[bot\] in https://github.com/foxws/laravel-ab-av1/pull/15
 * Add Laravel Boost tip to README and docs by @francoism90 in https://github.com/foxws/laravel-ab-av1/pull/16
 
 **Full Changelog**: https://github.com/foxws/laravel-ab-av1/compare/3.1.0...3.1.1
@@ -139,7 +154,7 @@ If you don't use the CRF value as an `int`, you can upgrade without changes.
 ### What's Changed
 
 * Update the default AV1 preset (4 → 6) and minimum VMAF (90 → 94) for better quality by @francoism90 in https://github.com/foxws/laravel-ab-av1/commit/b262f7f
-* build(deps): Bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/foxws/laravel-ab-av1/pull/7
+* build(deps): Bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/foxws/laravel-ab-av1/pull/7
 * Document forwarded methods for static analysis by @francoism90 in https://github.com/foxws/laravel-ab-av1/pull/8
 
 **Full Changelog**: https://github.com/foxws/laravel-ab-av1/compare/1.0.1...1.1.0
@@ -148,8 +163,8 @@ If you don't use the CRF value as an `int`, you can upgrade without changes.
 
 ### What's Changed
 
-* build(deps): Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/foxws/laravel-ab-av1/pull/5
-* build(deps): Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/foxws/laravel-ab-av1/pull/6
+* build(deps): Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/foxws/laravel-ab-av1/pull/5
+* build(deps): Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/foxws/laravel-ab-av1/pull/6
 
 **Full Changelog**: https://github.com/foxws/laravel-ab-av1/compare/1.0.0...1.0.1
 
@@ -165,11 +180,11 @@ If you don't use the CRF value as an `int`, you can upgrade without changes.
 
 ### What's Changed
 
-* build(deps): Bump ramsey/composer-install from 3 to 4 by @dependabot[bot] in https://github.com/foxws/laravel-ab-av1/pull/4
+* build(deps): Bump ramsey/composer-install from 3 to 4 by @dependabot\[bot\] in https://github.com/foxws/laravel-ab-av1/pull/4
 
 ### New Contributors
 
-* @dependabot[bot] made their first contribution in https://github.com/foxws/laravel-ab-av1/pull/4
+* @dependabot\[bot\] made their first contribution in https://github.com/foxws/laravel-ab-av1/pull/4
 
 **Full Changelog**: https://github.com/foxws/laravel-ab-av1/compare/0.7.0...0.8.0
 
