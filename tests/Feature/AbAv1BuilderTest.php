@@ -14,6 +14,7 @@ use Foxws\Media\Events\ExportFailed;
 use Foxws\Media\Events\ProgressReported;
 use Foxws\Media\Exceptions\FailureReason;
 use Foxws\Media\Exceptions\ProcessFailedException;
+use Foxws\Media\Executables\Executable;
 use Foxws\Media\Executables\Executables;
 use Foxws\Media\Facades\Media;
 use Foxws\Media\Filters\Custom;
@@ -356,7 +357,10 @@ it('runs ab-av1 with the configured ffmpeg and ffprobe first in its PATH', funct
     app()->forgetInstance(Executables::class);
     app()->forgetInstance(Runner::class);
 
-    Process::fake(['*' => Process::result(output: "crf 28 VMAF 95.2 predicted video stream size 1 GiB (40%) taking 2 hours\n")]);
+    Process::fake([
+        "*{$directory}/ffprobe*" => Process::result(output: '{"streams":[],"format":{}}'),
+        '*' => Process::result(output: "crf 28 VMAF 95.2 predicted video stream size 1 GiB (40%) taking 2 hours\n"),
+    ]);
 
     $result = app(Opener::class)->fromDisk('media')->open('videos/clip.mp4')->abAv1()->crfSearch();
 
@@ -368,3 +372,23 @@ it('runs ab-av1 with the configured ffmpeg and ffprobe first in its PATH', funct
         && $process->command[0] === "{$directory}/ab-av1"
         && str_starts_with($process->environment['PATH'] ?? '', $directory.PATH_SEPARATOR));
 })->skipOnWindows();
+
+it('probes the input before ab-av1 opens it', function (string $method, array $paths, array $arguments): void {
+    abAv1(...$paths)->{$method}(...$arguments);
+
+    foreach ($paths as $path) {
+        $this->fake->assertProbed($path);
+    }
+})->with([
+    'save' => ['save', ['videos/clip.mp4'], ['av1/clip.mp4']],
+    'crfSearch' => ['crfSearch', ['videos/clip.mp4'], []],
+    'vmaf' => ['vmaf', ['videos/clip.mp4', 'videos/encoded.mp4'], []],
+]);
+
+it('does not run ab-av1 when the input can not be probed', function (): void {
+    $this->fake->failNext(Executable::FFProbe, 'Format not on whitelist');
+
+    expect(fn () => abAv1()->save('av1/clip.mp4'))->toThrow(ProcessFailedException::class);
+
+    $this->fake->assertNotRan(AbAv1Executable::AbAv1);
+});
